@@ -71,8 +71,8 @@
 
   // Kept in full parity with src/content/bidi.css for Shadow DOM roots (e.g. Copilot)
   const SHADOW_BIDI_CSS = [
-    '[data-bidi-dir="rtl"] { direction: rtl; unicode-bidi: isolate; text-align: start !important; }',
-    '[data-bidi-dir="ltr"] { direction: ltr; unicode-bidi: isolate; text-align: start !important; }',
+    '[data-bidi-dir="rtl"] { direction: rtl !important; unicode-bidi: isolate !important; text-align: right !important; text-align: start !important; }',
+    '[data-bidi-dir="ltr"] { direction: ltr !important; unicode-bidi: isolate !important; text-align: left !important; text-align: start !important; }',
     'ul[data-bidi-dir="rtl"][data-bidi-flip-pad="true"], ol[data-bidi-dir="rtl"][data-bidi-flip-pad="true"] { padding-left: 0 !important; padding-inline-start: var(--bidi-orig-list-pl, 1.5em) !important; padding-inline-end: 0 !important; }',
     'blockquote[data-bidi-dir="rtl"][data-bidi-flip-border="true"] { border-left-width: 0 !important; border-right-width: var(--bidi-orig-bl-width, 3px) !important; border-right-style: var(--bidi-orig-bl-style, solid) !important; border-right-color: var(--bidi-orig-bl-color, currentColor) !important; padding-left: 0 !important; padding-right: var(--bidi-orig-pl, 1em) !important; }',
     'table[data-bidi-dir="rtl"] { direction: rtl; }',
@@ -967,7 +967,10 @@
       const container = safeClosest(node, containerSelector);
       if (container) {
         const atomic = safeClosest(node, ATOMIC_BLOCK_SELECTOR);
-        if (atomic && !isIgnoredElement(atomic)) {
+        const hasNestedBlocks =
+          safeMatches(node, 'ul, ol, table, blockquote, pre') ||
+          safeQueryAll(node, 'p, li, ul, ol, table, blockquote, pre, h1, h2, h3, h4, h5, h6').length > 0;
+        if (atomic && !hasNestedBlocks && !isIgnoredElement(atomic)) {
           processAtomicBlock(atomic);
           isolateTechnicalElements(atomic);
 

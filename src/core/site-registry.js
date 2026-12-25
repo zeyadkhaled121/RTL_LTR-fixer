@@ -21,13 +21,18 @@
     {
       id: 'chatgpt',
       name: 'ChatGPT',
-      hosts: ['chatgpt.com', 'chat.openai.com'],
+      hosts: ['chatgpt.com', 'www.chatgpt.com', 'chat.openai.com'],
       containers: [
         '[data-message-author-role]',
+        'article[data-testid^="conversation-turn"]',
+        '[data-turn]',
         '.markdown',
-        '.prose'
+        '[class*="markdown"]',
+        '.prose',
+        '[class*="prose"]',
+        '.text-message'
       ],
-      messageContainers: ['[data-message-author-role]'],
+      messageContainers: ['[data-message-author-role]', 'article[data-testid^="conversation-turn"]'],
       inputs: ['#prompt-textarea', '.ProseMirror[contenteditable]', 'textarea'],
       traverseShadowDom: false
     },

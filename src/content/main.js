@@ -216,17 +216,27 @@
 
   async function init() {
     const settings = await getSettings();
+    // Apply immediately so heavy SPAs (like ChatGPT) don't wait for background wakeup
+    applySettings(settings);
+
+    // Post-hydration safety rescan for late-mounted React conversation threads
+    setTimeout(() => {
+      if (fixer) fixer.rescan();
+    }, 700);
+
     if (ext && ext.runtime && typeof ext.runtime.sendMessage === 'function') {
       try {
         const resp = await ext.runtime.sendMessage({ type: 'GET_TAB_MODE' });
-        if (resp && resp.ok && (resp.mode === 'rtl' || resp.mode === 'ltr' || resp.mode === 'auto')) {
+        if (resp && resp.ok && (resp.mode === 'rtl' || resp.mode === 'ltr') && resp.mode !== tabSessionMode) {
           tabSessionMode = resp.mode;
+          if (currentSettings) {
+            applySettings(currentSettings);
+          }
         }
       } catch (_err) {
         // Ignore if background is waking
       }
     }
-    applySettings(settings);
   }
 
   if (ext && ext.storage && ext.storage.onChanged) {

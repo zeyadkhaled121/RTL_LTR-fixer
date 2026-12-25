@@ -4,26 +4,30 @@
  */
 
 [data-bidi-dir="rtl"] {
-  direction: rtl;
-  unicode-bidi: isolate;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
   text-align: start !important;
 }
 
 [data-bidi-dir="ltr"] {
-  direction: ltr;
-  unicode-bidi: isolate;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
   text-align: start !important;
 }
 
-/* Prompt-input box auto-direction (non-destructive alignment) */
-[data-bidi-input-dir="rtl"] {
-  direction: rtl;
-  text-align: start;
+/* Prompt-input box auto-direction (including ProseMirror inner <p> on ChatGPT & Claude) */
+[data-bidi-input-dir="rtl"],
+[data-bidi-input-dir="rtl"] p {
+  direction: rtl !important;
+  text-align: start !important;
 }
 
-[data-bidi-input-dir="ltr"] {
-  direction: ltr;
-  text-align: start;
+[data-bidi-input-dir="ltr"],
+[data-bidi-input-dir="ltr"] p {
+  direction: ltr !important;
+  text-align: start !important;
 }
 
 /* Lists: flip physical left padding only when host CSS hardcoded padding-left */
@@ -46,24 +50,24 @@ blockquote[data-bidi-dir="rtl"][data-bidi-flip-border="true"] {
 
 /* Tables: RTL reading order for Arabic tables while preserving per-cell direction */
 table[data-bidi-dir="rtl"] {
-  direction: rtl;
+  direction: rtl !important;
 }
 
 table[data-bidi-dir="ltr"] {
-  direction: ltr;
+  direction: ltr !important;
 }
 
 th[data-bidi-dir="rtl"],
 td[data-bidi-dir="rtl"] {
-  direction: rtl;
-  unicode-bidi: isolate;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
   text-align: start !important;
 }
 
 th[data-bidi-dir="ltr"],
 td[data-bidi-dir="ltr"] {
-  direction: ltr;
-  unicode-bidi: isolate;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
   text-align: start !important;
 }
 

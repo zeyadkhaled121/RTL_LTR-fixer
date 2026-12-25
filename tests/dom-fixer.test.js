@@ -745,3 +745,34 @@ test('dom-fixer Phase 1+2 fixes: fresh streaming original snapshot, list LTR rev
   assert.equal(shadowRoot.adoptedStyleSheets.length, 0);
   assert.equal(dynamicUl.style.getPropertyValue('--bidi-orig-list-pl'), '');
 });
+
+test('dom-fixer processes nested <ul>/<p> streamed inside an existing <li> (ChatGPT nested list streaming)', () => {
+  FakeMutationObserver.instances = [];
+  const outerLi = h('li', {}, [h('p', {}, ['الخطوة الأولى: الإعداد'])]);
+  const outerUl = h('ul', {}, [outerLi]);
+  const markdown = h('div', { class: 'markdown' }, [outerUl]);
+  const doc = makeDoc([markdown]);
+
+  const fixer = createDomFixer({
+    document: doc,
+    adapter: { containers: ['.markdown'] },
+    MutationObserver: FakeMutationObserver,
+    debounceMs: 0
+  });
+  fixer.start();
+  assert.equal(outerLi.getAttribute('dir'), 'rtl');
+
+  // Simulate ChatGPT streaming a nested <ul><li><p>...</p></li></ul> inside outerLi
+  const nestedP = h('p', {}, ['React هو مكتبة JavaScript لبناء الواجهات.']);
+  const nestedLi = h('li', {}, [nestedP]);
+  const nestedUl = h('ul', {}, [nestedLi]);
+  outerLi.appendChild(nestedUl);
+
+  FakeMutationObserver.instances[0].trigger([
+    { type: 'childList', target: outerLi, addedNodes: [nestedUl] }
+  ]);
+
+  assert.equal(nestedUl.getAttribute('dir'), 'rtl');
+  assert.equal(nestedLi.getAttribute('dir'), 'rtl');
+  assert.equal(nestedP.getAttribute('dir'), 'rtl');
+});
