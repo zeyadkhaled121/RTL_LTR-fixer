@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arabic English LTR RTL fixer — Interactive Visual Test Fixture</title>
+  <link rel="stylesheet" href="../src/content/bidi.css">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --code-bg: #0b1120;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Cairo", Tahoma, sans-serif;
+      line-height: 1.7;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .toolbar h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #042f2e;
+      border-color: var(--accent);
+    }
+    .stats-pill {
+      font-size: 12px;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .message {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .message-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    /* Intentionally mimic real AI sites that hardcode physical left alignment/padding/borders */
+    .markdown {
+      text-align: left;
+    }
+    .markdown ul, .markdown ol {
+      padding-left: 28px;
+      padding-right: 0;
+    }
+    .markdown blockquote {
+      margin: 14px 0;
+      border-left: 4px solid #38bdf8;
+      padding-left: 16px;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.06);
+      padding-top: 8px;
+      padding-bottom: 8px;
+      border-radius: 6px;
+    }
+    .markdown code {
+      background: var(--code-bg);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+    }
+    .markdown pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .markdown pre code {
+      padding: 0;
+      background: transparent;
+      color: #e2e8f0;
+    }
+    .markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    .markdown th, .markdown td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .markdown th {
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .katex {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.14);
+      color: #e9d5ff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: "Times New Roman", serif;
+    }
+    a {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <div>
+        <h1>Arabic English LTR RTL fixer — Visual Test Harness</h1>
+      </div>
+      <div class="controls">
+        <span class="stats-pill" id="statsPill">Loading…</span>
+        <button id="toggleBtn" class="primary" type="button">Fixer: ON (Click to Revert)</button>
+        <button id="typoBtn" type="button">Typography: OFF</button>
+        <button id="modeBtn" type="button">Mode: Auto</button>
+        <button id="streamBtn" type="button">Simulate AI Streaming</button>
+      </div>
+    </div>
+
+    <div class="message" data-message-author-role="user">
+      <div class="message-label">User Prompt Bubble (Leaf Div)</div>
+      <div class="whitespace-pre-wrap">React هو مكتبة مشهورة، كيف أستخدم useEffect و Docker Compose في مشروعي؟</div>
+    </div>
+
+    <div class="message" data-message-author-role="assistant">
+      <div class="message-label">AI Mixed Arabic / English Response (Static Cases)</div>
+      <div class="markdown">
+        <h2>Docker Compose في بيئة الإنتاج</h2>
+        <p>React هو مكتبة JavaScript لبناء واجهات المستخدم، ويمكنك استخدام <code>useEffect</code> و <code>useCallback</code> لتحسين الأداء.</p>
+        <p>لتثبيت الحزم المطلوبة شغّل الأمر <code>npm install --save-dev @typescript-eslint/parser @typescript-eslint/eslint-plugin</code> في مجلد المشروع، ثم راجع الرابط <a href="https://developer.mozilla.org/en-US/docs/Web/API">https://developer.mozilla.org/en-US/docs/Web/API</a> للمزيد (الإصدار v2.0).</p>
+        <p>يمكن تمثيل التعقيد الزمني بالمعادلة <span class="katex">O(n log n) &lt;= T(n)</span> عند معالجة القوائم الكبيرة.</p>
+
+        <h3>أهم المفاهيم الأساسية:</h3>
+        <ul>
+          <li><strong>API Key</strong>: المفتاح السري المستخدم للمصادقة مع الخادم.</li>
+          <li><strong>Rate Limiting</strong>: تحديد عدد الطلبات المسموح بها في الدقيقة الواحدة.</li>
+          <li><strong>Webhooks</strong>: إشعارات فورية تُرسل عند حدوث تغيير في النظام.</li>
+        </ul>
+
+        <blockquote>
+          <p>ملاحظة مهمة: لا تقم أبداً برفع ملف <code>.env</code> إلى مستودع Git العام حتى لا تتسرب مفاتيح API الخاصة بك.</p>
+        </blockquote>
+
+        <pre><code>// Code block must ALWAYS remain strictly LTR
+async function fetchUser(apiKey) {
+  const res = await fetch("https://api.example.com/v1/user", {
+    headers: { Authorization: `Bearer ${apiKey}` }
+  });
+  return res.json();
+}</code></pre>
+
+        <h3>مقارنة سريعة للأوامر</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>الأمر</th>
+              <th>الوصف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>git commit -m "feat: add bidi"</td>
+              <td>حفظ التغييرات الجديدة في السجل المحلي</td>
+            </tr>
+            <tr>
+              <td>docker compose up -d</td>
+              <td>تشغيل جميع الحاويات في الخلفية</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>English Section (Must Stay LTR)</h3>
+        <p>The Arabic word "مرحبا" means hello in English, and "شكراً" means thank you.</p>
+        <p>Translate 'صباح الخير' to English when building bilingual UI tests.</p>
+        <blockquote>
+          <p>Tip: Keep code blocks isolated with <code>unicode-bidi: isolate</code> so mixed paragraphs stay clean.</p>
+        </blockquote>
+
+        <h3>اختبار الأسهم والرموز والاقتباسات المختلطة (Arrows &amp; Symbols Edge Cases)</h3>
+        <ul>
+          <li>
+            <strong>مثال عملي بالأرقام/الحالات (Worked Example):</strong>
+            <ul>
+              <li>برنامج شطرنج مكتوب بـ <code>if-then</code> rules ثابتة → AI (لكن مش ML).</li>
+              <li>موديل Decision Tree أو SVM بيصنف إيميلات Spam → ML (وبالتالي هو AI، لكن مش DL).</li>
+              <li>موديل CNN (زي AlexNet) أو Transformer (زي GPT-4) → DL (وبالتالي هو ML و AI في نفس الوقت).</li>
+            </ul>
+          </li>
+          <li>
+            <strong>فخاخ الامتحان (Exam Traps):</strong>
+            <ul>
+              <li><strong>فخ الـ Subset:</strong> لو سألك <em>"Every Machine Learning algorithm is a Deep Learning algorithm"</em> → <strong>FALSE!</strong> العكس هو الصح: كل DL هو ML، وكل ML هو AI.</li>
+              <li>المقارنة المباشرة: AI | ML | DL — والفرق بين CI/CD و DevOps ⇒ النتيجة واضحة.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="message" data-message-author-role="assistant">
+      <div class="message-label">Live Streaming Simulation</div>
+      <div class="markdown" id="streamTarget">
+        <p>اضغط على زر "Simulate AI Streaming" لمشاهدة التحديث التلقائي أثناء تدفق النص.</p>
+      </div>
+    </div>
+
+    <div class="message">
+      <div class="message-label">Prompt Input Box Auto-Direction &amp; Ctrl+Shift+X Test</div>
+      <textarea id="promptInput" rows="3" style="width:100%;background:#0b1120;color:#f1f5f9;border:1px solid #334155;border-radius:8px;padding:10px;font-family:inherit;font-size:14px;" placeholder="Type mixed Arabic / English here or press Ctrl+Shift+X..."></textarea>
+    </div>
+  </div>
+
+  <script src="../src/shared/i18n.js"></script>
+  <script src="../src/core/detector.js"></script>
+  <script src="../src/core/site-registry.js"></script>
+  <script src="../src/core/dom-fixer.js"></script>
+  <script src="../src/core/input-fixer.js"></script>
+  <script>
+    (function () {
+      const ns = globalThis.ArabicEnglishLtrRtlFixer;
+      const adapter = {
+        containers: ['[data-message-author-role]', '.markdown'],
+        messageContainers: ['[data-message-author-role]']
+      };
+      const fixer = ns.createDomFixer({
+        document,
+        window,
+        adapter,
+        debounceMs: 60
+      });
+      const inputFixer = ns.createInputFixer({
+        document,
+        window,
+        autoDirEnabled: true,
+        shortcutEnabled: true,
+        debounceMs: 40
+      });
+
+      const statsPill = document.getElementById('statsPill');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const typoBtn = document.getElementById('typoBtn');
+      const modeBtn = document.getElementById('modeBtn');
+      const streamBtn = document.getElementById('streamBtn');
+      const streamTarget = document.getElementById('streamTarget');
+
+      let active = true;
+      let typoOn = false;
+      const modes = ['auto', 'rtl', 'ltr'];
+      let modeIdx = 0;
+      let streamInterval = null;
+
+      function refreshStats() {
+        const s = fixer.getStats();
+        statsPill.textContent = s.running
+          ? `${s.rtlCount} RTL · ${s.ltrCount} LTR · ${s.isolatedCount} Isolated`
+          : 'Reverted (Original DOM)';
+      }
+
+      fixer.start();
+      inputFixer.start();
+      refreshStats();
+
+      // Wire live-Range Clean Copy sanitizer in fixture
+      document.addEventListener('copy', (evt) => {
+        if (!active || !evt.clipboardData) return;
+        if (ns.isEditableElement(document.activeElement)) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+        const cleaned = fixer.extractCleanSelectionFromRange(sel.getRangeAt(0));
+        if (!cleaned) return;
+        evt.clipboardData.setData('text/plain', cleaned.text);
+        if (cleaned.html) evt.clipboardData.setData('text/html', cleaned.html);
+        evt.preventDefault();
+      }, true);
+
+      typoBtn.addEventListener('click', () => {
+        typoOn = !typoOn;
+        const html = document.documentElement;
+        if (typoOn) {
+          html.setAttribute('data-bidi-typo', 'on');
+          html.setAttribute('data-bidi-font', 'custom');
+          html.setAttribute('data-bidi-lh', 'custom');
+          html.setAttribute('data-bidi-scale', 'custom');
+          html.style.setProperty('--bidi-ar-font', '"IBM Plex Sans Arabic", "Cairo", "Segoe UI", Tahoma, sans-serif');
+          html.style.setProperty('--bidi-ar-lh', '1.8');
+          html.style.setProperty('--bidi-ar-scale', '1.06');
+          typoBtn.textContent = 'Typography: ON';
+          typoBtn.classList.add('primary');
+        } else {
+          html.removeAttribute('data-bidi-typo');
+          html.removeAttribute('data-bidi-font');
+          html.removeAttribute('data-bidi-lh');
+          html.removeAttribute('data-bidi-scale');
+          typoBtn.textContent = 'Typography: OFF';
+          typoBtn.classList.remove('primary');
+        }
+      });
+
+      modeBtn.addEventListener('click', () => {
+        modeIdx = (modeIdx + 1) % modes.length;
+        const m = modes[modeIdx];
+        fixer.setMode(m);
+        modeBtn.textContent = 'Mode: ' + m.toUpperCase();
+        refreshStats();
+      });
+
+      toggleBtn.addEventListener('click', () => {
+        active = !active;
+        if (active) {
+          fixer.start();
+          inputFixer.start();
+          toggleBtn.textContent = 'Fixer: ON (Click to Revert)';
+          toggleBtn.classList.add('primary');
+        } else {
+          inputFixer.revertAll();
+          fixer.revertAll();
+          toggleBtn.textContent = 'Fixer: OFF (Click to Enable)';
+          toggleBtn.classList.remove('primary');
+        }
+        refreshStats();
+      });
+
+      streamBtn.addEventListener('click', () => {
+        if (streamInterval) clearInterval(streamInterval);
+        streamTarget.innerHTML = '';
+
+        const p = document.createElement('p');
+        const ul = document.createElement('ul');
+        const li1 = document.createElement('li');
+        const li2 = document.createElement('li');
+        ul.appendChild(li1);
+        ul.appendChild(li2);
+        streamTarget.appendChild(p);
+        streamTarget.appendChild(ul);
+
+        const steps = [
+          { el: p, tokens: ['React', ' هو', ' مكتبة', ' JavaScript', ' قوية', ' لبناء', ' واجهات', ' المستخدم', ' الحديثة.'] },
+          { el: li1, tokens: ['Next.js', ':', ' إطار', ' عمل', ' يدعم', ' SSR', ' وتوجيه', ' الصفحات.'] },
+          { el: li2, tokens: ['Tailwind', ' CSS', ':', ' أداة', ' تنسيق', ' سريعة', ' ومرنة.'] }
+        ];
+
+        let sIdx = 0;
+        let tIdx = 0;
+        streamBtn.disabled = true;
+
+        streamInterval = setInterval(() => {
+          if (sIdx >= steps.length) {
+            clearInterval(streamInterval);
+            streamInterval = null;
+            streamBtn.disabled = false;
+            setTimeout(refreshStats, 120);
+            return;
+          }
+          const step = steps[sIdx];
+          step.el.textContent += step.tokens[tIdx];
+          tIdx++;
+          if (tIdx >= step.tokens.length) {
+            sIdx++;
+            tIdx = 0;
+          }
+          refreshStats();
+        }, 70);
+      });
+    })();
+  </script>
+</body>
+</html>

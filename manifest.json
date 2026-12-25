@@ -1,0 +1,133 @@
+{
+  "manifest_version": 3,
+  "name": "Arabic English LTR RTL fixer",
+  "short_name": "AR/EN LTR RTL Fixer",
+  "version": "2.0.2",
+  "description": "Smart per-block RTL & LTR direction fixer, clean copy-paste, prompt auto-direction, and Arabic reading comfort across AI chat models.",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "arabic-english-ltr-rtl-fixer@local.extension",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*",
+    "https://claude.ai/*",
+    "https://chat.deepseek.com/*",
+    "https://www.perplexity.ai/*",
+    "https://perplexity.ai/*",
+    "https://grok.com/*",
+    "https://x.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://poe.com/*",
+    "https://chat.qwen.ai/*",
+    "https://chat.mistral.ai/*",
+    "https://kimi.com/*",
+    "https://www.kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://aistudio.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://t3.chat/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "scripts": [
+      "src/shared/ext-api.js",
+      "src/background/service-worker.js"
+    ]
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+B",
+        "mac": "Command+Shift+B"
+      },
+      "description": "Open Arabic English LTR RTL fixer popup"
+    },
+    "toggle-site-active": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Command+Shift+P"
+      },
+      "description": "Pause or resume fixing on the current site"
+    },
+    "cycle-direction-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Command+Shift+R"
+      },
+      "description": "Cycle tab direction mode (Auto -> RTL -> LTR)"
+    }
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Arabic English LTR RTL fixer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://grok.com/*",
+        "https://x.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://poe.com/*",
+        "https://chat.qwen.ai/*",
+        "https://chat.mistral.ai/*",
+        "https://kimi.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://aistudio.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://t3.chat/*"
+      ],
+      "css": [
+        "src/content/bidi.css"
+      ],
+      "js": [
+        "src/shared/ext-api.js",
+        "src/shared/i18n.js",
+        "src/core/detector.js",
+        "src/core/site-registry.js",
+        "src/core/dom-fixer.js",
+        "src/core/input-fixer.js",
+        "src/content/main.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

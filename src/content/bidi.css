@@ -1,0 +1,142 @@
+/* Arabic English LTR RTL fixer — Scoped bidirectional & typography rules.
+ * Only targets elements explicitly marked with data-bidi-* attributes so host UI chrome
+ * (sidebars, navbars, modals, buttons) stays completely untouched.
+ */
+
+[data-bidi-dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: start !important;
+}
+
+[data-bidi-dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start !important;
+}
+
+/* Prompt-input box auto-direction (non-destructive alignment) */
+[data-bidi-input-dir="rtl"] {
+  direction: rtl;
+  text-align: start;
+}
+
+[data-bidi-input-dir="ltr"] {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Lists: flip physical left padding only when host CSS hardcoded padding-left */
+ul[data-bidi-dir="rtl"][data-bidi-flip-pad="true"],
+ol[data-bidi-dir="rtl"][data-bidi-flip-pad="true"] {
+  padding-left: 0 !important;
+  padding-inline-start: var(--bidi-orig-list-pl, 1.5em) !important;
+  padding-inline-end: 0 !important;
+}
+
+/* Blockquotes: flip physical left accent border while preserving host border color & width */
+blockquote[data-bidi-dir="rtl"][data-bidi-flip-border="true"] {
+  border-left-width: 0 !important;
+  border-right-width: var(--bidi-orig-bl-width, 3px) !important;
+  border-right-style: var(--bidi-orig-bl-style, solid) !important;
+  border-right-color: var(--bidi-orig-bl-color, currentColor) !important;
+  padding-left: 0 !important;
+  padding-right: var(--bidi-orig-pl, 1em) !important;
+}
+
+/* Tables: RTL reading order for Arabic tables while preserving per-cell direction */
+table[data-bidi-dir="rtl"] {
+  direction: rtl;
+}
+
+table[data-bidi-dir="ltr"] {
+  direction: ltr;
+}
+
+th[data-bidi-dir="rtl"],
+td[data-bidi-dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: start !important;
+}
+
+th[data-bidi-dir="ltr"],
+td[data-bidi-dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start !important;
+}
+
+/* Strict LTR isolation for code blocks, inline technical code, math formulas, and raw URLs */
+[data-bidi-isolated="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+pre[data-bidi-isolated="ltr"] {
+  text-align: left !important;
+}
+
+[data-bidi-isolated="auto"] {
+  unicode-bidi: isolate !important;
+}
+
+/* Standalone KaTeX / MathJax flow arrows inside RTL prose (e.g. $\rightarrow$ -> ←) */
+[data-bidi-rtl-arrow="flip"] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Pure-English items inside a predominantly RTL list: keep bullet on right edge,
+ * right-align cleanly, and render the English sentence in unbroken LTR order. */
+li[data-bidi-dir="rtl"][data-bidi-rtl-list-ltr-item="true"] {
+  direction: rtl;
+  text-align: right !important;
+  unicode-bidi: plaintext;
+}
+
+/* Defensive isolation safety net during live token streaming between observer ticks */
+[data-bidi-dir="rtl"] :is(code, kbd, samp, var, .katex, .katex-display, .MathJax, mjx-container, math) {
+  unicode-bidi: isolate;
+}
+
+[data-bidi-dir="rtl"] pre {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* ============================================================================
+ * CSP-Safe Arabic Typography Comfort (opt-in via html[data-bidi-typo="on"])
+ * Uses local/system font stacks & CSS custom properties — zero external CDN requests.
+ * ============================================================================ */
+
+html[data-bidi-typo="on"] [data-bidi-dir="rtl"] {
+  letter-spacing: 0 !important;
+}
+
+html[data-bidi-typo="on"][data-bidi-font="custom"] [data-bidi-dir="rtl"] {
+  font-family: var(--bidi-ar-font, inherit);
+}
+
+html[data-bidi-typo="on"][data-bidi-lh="custom"] :is(p, li, blockquote, td, th, dt, dd, figcaption)[data-bidi-dir="rtl"] {
+  line-height: var(--bidi-ar-lh, inherit);
+}
+
+html[data-bidi-typo="on"][data-bidi-scale="custom"] :is(p, blockquote, td, th, dt, dd, figcaption)[data-bidi-dir="rtl"],
+html[data-bidi-typo="on"][data-bidi-scale="custom"] li[data-bidi-dir="rtl"]:not(:has(> p)) {
+  font-size: calc(1em * var(--bidi-ar-scale, 1));
+}
+
+/* Counter-scale technical code & math without using font-size: revert (which erases host author rules) */
+html[data-bidi-typo="on"][data-bidi-scale="custom"] [data-bidi-dir="rtl"] :is(pre, .katex, .katex-display, .MathJax, mjx-container) {
+  font-size: calc(1em / var(--bidi-ar-scale, 1));
+}
+
+html[data-bidi-typo="on"][data-bidi-scale="custom"] [data-bidi-dir="rtl"] code {
+  font-size: calc(0.875em / var(--bidi-ar-scale, 1));
+}
+
+html[data-bidi-typo="on"][data-bidi-scale="custom"] [data-bidi-dir="rtl"] pre code {
+  font-size: 1em;
+}

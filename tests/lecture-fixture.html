@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP417 Lecture 1 — Real Mixed Arabic/English Visual Verification</title>
+  <link rel="stylesheet" href="../src/content/bidi.css">
+  <style>
+    :root {
+      --bg: #111317;
+      --surface: #181b20;
+      --border: #2a2f3a;
+      --text: #eceef2;
+      --muted: #9aa3b2;
+      --accent: #14b8a6;
+      --code-bg: #232833;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Cairo", Tahoma, sans-serif;
+      line-height: 1.75;
+    }
+    .shell {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(24, 27, 32, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .toolbar h1 { font-size: 14px; margin: 0; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button {
+      border: 1px solid var(--border);
+      background: #111317;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #042f2e;
+      border-color: var(--accent);
+    }
+    .stats-pill {
+      font-size: 12px;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .markdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      text-align: left;
+    }
+    .markdown h1, .markdown h2, .markdown h3 {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .markdown hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+    .markdown ul, .markdown ol {
+      padding-left: 26px;
+      padding-right: 0;
+      margin: 8px 0;
+    }
+    .markdown li { margin: 5px 0; }
+    .markdown code {
+      background: var(--code-bg);
+      color: #cbd5e1;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.9em;
+    }
+    .markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    .markdown th, .markdown td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .markdown th { background: #12151a; }
+    /* Realistic KaTeX styling */
+    .katex {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.05em;
+    }
+    .katex-mathml {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+    }
+    .katex-display {
+      display: block;
+      text-align: center;
+      margin: 12px 0;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <h1>COMP417 / CS417 Real Lecture Visual Check</h1>
+      <div class="controls">
+        <span class="stats-pill" id="statsPill">Loading…</span>
+        <button id="toggleBtn" class="primary" type="button">Fixer: ON (Click to Revert)</button>
+      </div>
+    </div>
+
+    <div class="markdown" id="lectureRoot">
+      <p>أهلاً بيك في كورس <strong>COMP417 / CS417 (Neural Networks)</strong>! خلينا نبدأ من أول محاضرة (<strong>Lecture 1: Introduction to Machine Learning</strong>) ونفصصها حتة حتة.</p>
+      <p><em>(ملحوظة سريعة من Slide 2 عن توزيع درجات الكورس: <strong>Lab Work 30%</strong> [Lab Exams + Project]، <strong>Midterm 10%</strong>، <strong>Final Exam 60%</strong>، و <strong>Bonus 2%</strong> للـ Class participation.)</em></p>
+
+      <hr>
+
+      <h1>PART 1: COMPLETE, ZERO-OMISSION LECTURE BREAKDOWN</h1>
+      <h2>1. خريطة المحاضرة (Lecture Roadmap)</h2>
+      <ol>
+        <li><strong>العلاقة بين AI و Machine Learning و Deep Learning</strong> (الـ Nested Hierarchy والتعريفات الرسمية).</li>
+        <li><strong>طرق التعلم (Learning Approaches)</strong>: Supervised, Unsupervised, Semisupervised, Reinforcement Learning.</li>
+        <li><strong>أنواع المشاكل (Problem Types)</strong>: Classification, Regression, Clustering, Anomaly Detection، والفرق بين <strong>Linear vs. Non-linear</strong>.</li>
+        <li><strong>ما هو الـ Deep Learning؟</strong> + تاريخه (<strong>Timeline of Deep Learning</strong> من 1958 لـ 2012) + الـ <strong>Modern Breakthroughs</strong> (NLP, Multimodal, Foundation Models).</li>
+      </ol>
+
+      <h3>Module 1: Artificial Intelligence, Machine Learning, and Deep Learning</h3>
+      <ul>
+        <li>
+          <strong>مثال عملي بالأرقام/الحالات (Worked Example):</strong>
+          <ul>
+            <li>برنامج شطرنج مكتوب بـ <code>if-then</code> rules ثابتة <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html">→</span></span> <strong>AI</strong> (لكن مش ML).</li>
+            <li>موديل <strong>Decision Tree</strong> أو <strong>SVM</strong> بيصنف إيميلات Spam <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html">→</span></span> <strong>ML</strong> (وبالتالي هو AI، لكن مش DL).</li>
+            <li>موديل <strong>CNN</strong> (زي AlexNet) أو <strong>Transformer</strong> (زي GPT-4) <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html">→</span></span> <strong>DL</strong> (وبالتالي هو ML و AI في نفس الوقت).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>فخاخ الامتحان (Exam Traps):</strong>
+          <ul>
+            <li><strong>فخ الـ Subset:</strong> لو سألك <em>"Every Machine Learning algorithm is a Deep Learning algorithm"</em> <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math></span><span class="katex-html">→</span></span> <strong>FALSE!</strong> العكس هو الصح: كل DL هو ML، وكل ML هو AI.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>Module 4: Deep Learning, Historical Timeline &amp; Modern Breakthroughs</h3>
+      <ul>
+        <li><strong>Actors &amp; Applications:</strong> شركات كبرى بتتبناه (Facebook, Microsoft, Yahoo, Google, Twitter, IBM, NVIDIA, Baidu) في مجالات: Image processing, Computer vision, Speech recognition, NLP, Translation.</li>
+        <li>
+          <strong>Timeline of (Deep) Learning (تواريخ مهمة جداً للـ MCQs):</strong>
+          <ul>
+            <li><strong>1958:</strong> <strong>Perceptron</strong> (ظهور أول نموذج عصبي).</li>
+            <li><strong>1969:</strong> <strong>Perceptrons book</strong> — انتقاد الـ Perceptron (Perceptron criticized).</li>
+            <li><strong>1974:</strong> <strong>Backpropagation</strong> (خوارزمية تدريب الشبكات متعددة الطبقات).</li>
+            <li><strong>~1980:</strong> <strong>Multilayer network</strong>.</li>
+            <li><em>فترة ركود:</em> <strong>Awkward silence (AI winter)</strong>.</li>
+            <li><strong>1995:</strong> <strong>SVM (Support Vector Machines) reigns</strong> (سيطرة الـ SVM).</li>
+            <li><strong>1998:</strong> <strong>Convolution Neural Networks (CNNs)</strong> for Handwritten Recognition (Yann LeCun).</li>
+            <li><strong>2006:</strong> <strong>Restricted Boltzmann Machine</strong> (Geoffrey Hinton).</li>
+            <li><strong>2012:</strong> <strong>Google Brain Project on 16k Cores</strong> + <strong>AlexNet wins ImageNet</strong> (الانفجار الحقيقي للـ Deep Learning).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Modern Breakthroughs (الحاضر):</strong>
+          <ol>
+            <li><strong>NLP &amp; Reasoning (e.g., GPT-4 / Gemini):</strong> Contextual reasoning، zero-shot translation، و code generation.</li>
+            <li><strong>Present: Foundation Models (Generalized):</strong> <strong>Large Pre-trained Model</strong> واحد عام بياخد (Text, Image, Audio, Video) ويقدر يعمل (Code, Analysis, Generation, Translation).</li>
+          </ol>
+        </li>
+      </ul>
+
+      <h3>Module 5 &amp; 6: Connectionist Machines &amp; The Perceptron</h3>
+      <ul>
+        <li>
+          <strong>Von Neumann / Princeton Machine:</strong> تتكون من جزئين منفصلين بيتكلموا مع بعض:
+          <ol>
+            <li><strong>Processor (Processing unit)</strong></li>
+            <li><strong>Memory</strong> (تحتوي على <strong>Program</strong> و <strong>Data</strong>)</li>
+          </ol>
+        </li>
+        <li>
+          <strong>المقارنة بين الخلية البيولوجية والـ Perceptron:</strong>
+          <ul>
+            <li><strong>Dendrites</strong> (الشجيرات العصبية) <span class="katex"><span class="katex-mathml"><math><semantics><annotation encoding="application/x-tex">\longleftrightarrow</annotation></semantics></math></span><span class="katex-html">⟷</span></span> الـ <strong>Inputs</strong> (<span class="katex"><span class="katex-html">x₁, x₂, …, xₙ</span></span>).</li>
+            <li><strong>Training = adjusting the weights and biases.</strong></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="katex-display"><span class="katex"><span class="katex-html">y = sign(∑ wᵢ xᵢ + b)</span></span></div>
+
+      <h2>3. ملخص القوانين (Master Formula &amp; Cheat Sheet)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المفهوم / القاعدة</th>
+            <th>الصيغة الرياضية / العلاقة</th>
+            <th>إمتى وإزاي نستخدمها؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AI / ML / DL Hierarchy</strong></td>
+            <td><span class="katex"><span class="katex-html">DL ⊂ ML ⊂ AI</span></span></td>
+            <td>للتمييز النظري في أسئلة الـ True/False والـ MCQs.</td>
+          </tr>
+          <tr>
+            <td><strong>Perceptron Output (Standard)</strong></td>
+            <td><span class="katex"><span class="katex-html">y = sign(∑ wᵢxᵢ + b)</span></span></td>
+            <td>لحساب الـ output بتاع الـ Perceptron لما الـ bias يكون معطى بشكل منفصل.</td>
+          </tr>
+          <tr>
+            <td><strong>Zero-Index Bias Trick</strong></td>
+            <td><span class="katex"><span class="katex-html">x₀ = 1, w₀ = b ⇒ y = sign(∑ wᵢxᵢ)</span></span></td>
+            <td>لدمج الـ bias جوه الـ summation وتبسيط الـ vector math والـ training algorithms.</td>
+          </tr>
+          <tr>
+            <td><strong>Perceptron Learnable Parameters</strong></td>
+            <td><span class="katex"><span class="katex-html">Total Parameters = n + 1</span></span></td>
+            <td>لحساب عدد الـ parameters المطلوب تقديرها (تذكر دايماً جمع الـ bias!).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr>
+
+      <h1>PART 2: EXAM-STYLE MULTI-DIFFICULTY QUIZ (INTERACTIVE MODE)</h1>
+      <p><em>(جاوب على الأسئلة دي في ردك الجاي، وأنا هصححلك بالتفصيل بالعامية المصرية وأوضحلك كل فخ في الاختيارات!)</em></p>
+      <h2>Tier 1: Conceptual Foundations (Easy to Medium)</h2>
+      <p><strong>Q1.</strong> Which of the following statements is <strong>FALSE</strong> regarding the relationship between AI, Machine Learning, and Deep Learning?</p>
+      <ul>
+        <li><strong>A)</strong> Every Deep Learning algorithm is also a Machine Learning algorithm.</li>
+        <li><strong>B)</strong> Artificial Intelligence includes non-learning approaches such as logic and <code>if-then</code> rules.</li>
+        <li><strong>C)</strong> Every Machine Learning algorithm relies on multilayered neural networks exposed to vast amounts of data.</li>
+        <li><strong>D)</strong> Machine Learning is a subset of Artificial Intelligence that uses statistical techniques to improve at tasks with experience.</li>
+      </ul>
+      <p>ابعتلي إجاباتك (مثلاً: <code>Q1: C, Q2: B...</code> وحل Q12 و Q13)، وأنا هصححلك وأشرحلك كل سؤال بالتفصيل!</p>
+    </div>
+  </div>
+
+  <script src="../src/core/detector.js"></script>
+  <script src="../src/core/site-registry.js"></script>
+  <script src="../src/core/dom-fixer.js"></script>
+  <script>
+    (function () {
+      const ns = globalThis.ArabicEnglishLtrRtlFixer;
+      const fixer = ns.createDomFixer({
+        document,
+        window,
+        adapter: { containers: ['.markdown'] },
+        debounceMs: 40
+      });
+
+      const statsPill = document.getElementById('statsPill');
+      const toggleBtn = document.getElementById('toggleBtn');
+      let active = true;
+
+      function refreshStats() {
+        const s = fixer.getStats();
+        statsPill.textContent = s.running
+          ? `${s.rtlCount} RTL · ${s.ltrCount} LTR · ${s.isolatedCount} Isolated`
+          : 'Reverted (Original DOM)';
+      }
+
+      fixer.start();
+      refreshStats();
+
+      toggleBtn.addEventListener('click', () => {
+        active = !active;
+        if (active) {
+          fixer.start();
+          toggleBtn.textContent = 'Fixer: ON (Click to Revert)';
+          toggleBtn.classList.add('primary');
+        } else {
+          fixer.revertAll();
+          toggleBtn.textContent = 'Fixer: OFF (Click to Enable)';
+          toggleBtn.classList.remove('primary');
+        }
+        refreshStats();
+      });
+    })();
+  </script>
+</body>
+</html>

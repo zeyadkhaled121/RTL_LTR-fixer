@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arabic English LTR RTL fixer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="logo-badge" aria-hidden="true">ع⇄A</span>
+        <div class="brand-text">
+          <h1 data-i18n="appName">Arabic English LTR RTL fixer</h1>
+          <p class="subtitle" data-i18n="subtitle">Smart mixed-language AI response fixer</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openOptionsBtn" class="icon-btn" type="button" data-i18n-title="openOptions" aria-label="Settings">⚙</button>
+        <label class="switch" data-i18n-title="globalToggleTitle">
+          <input id="globalToggle" type="checkbox" checked data-i18n-aria="globalToggleTitle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="tip-banner hidden" id="onboardingBanner">
+      <span data-i18n="onboardingTip">Tip: Press Ctrl+Shift+X inside any prompt box to flip its direction.</span>
+      <button id="dismissTipBtn" class="tip-dismiss" type="button" data-i18n="dismiss">Got it</button>
+    </div>
+
+    <section class="card" id="siteCard">
+      <div class="site-row">
+        <div class="site-meta">
+          <span class="site-host" id="siteHost" data-i18n="loading">Loading…</span>
+          <span class="pill" id="siteBadge">—</span>
+        </div>
+        <label class="switch small hidden" id="siteToggleWrap" data-i18n-title="siteToggleTitle">
+          <input id="siteToggle" type="checkbox" checked data-i18n-aria="siteToggleTitle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <p class="site-hint" id="siteHint" aria-live="polite"></p>
+
+      <div class="mode-block hidden" id="modeBlock">
+        <div class="mode-header">
+          <span class="mini-label" data-i18n="modeLabel">Direction mode</span>
+          <select id="modeScopeSelect" class="scope-select" aria-label="Override scope">
+            <option value="site" data-i18n="scopeSite">This site</option>
+            <option value="tab" data-i18n="scopeTab">This tab only</option>
+          </select>
+        </div>
+        <div class="segmented" role="group" aria-label="Direction mode">
+          <button type="button" class="seg-btn" data-mode="auto" data-i18n="modeAuto">Auto</button>
+          <button type="button" class="seg-btn" data-mode="rtl" data-i18n="modeRtl">RTL</button>
+          <button type="button" class="seg-btn" data-mode="ltr" data-i18n="modeLtr">LTR</button>
+        </div>
+      </div>
+
+      <div class="stats hidden" id="statsRow">
+        <div class="stat">
+          <span class="stat-val" id="rtlCount">0</span>
+          <span class="stat-label" data-i18n="statRtl">RTL blocks</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val" id="ltrCount">0</span>
+          <span class="stat-label" data-i18n="statLtr">LTR blocks</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val" id="isoCount">0</span>
+          <span class="stat-label" data-i18n="statIsolated">Code / Math</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="enableCustomBtn" class="btn primary hidden" type="button" data-i18n="btnEnableSite">
+          Enable on this site
+        </button>
+        <button id="rescanBtn" class="btn secondary hidden" type="button" data-i18n="btnRescan">
+          Re-scan page
+        </button>
+        <button id="removeCurrentCustomBtn" class="btn danger-ghost hidden" type="button" data-i18n="btnRemoveSite">
+          Remove site
+        </button>
+      </div>
+    </section>
+
+    <section class="card compact-card">
+      <label class="quick-row">
+        <span data-i18n="quickPromptAutoDir">Prompt box auto-dir</span>
+        <span class="switch small">
+          <input id="quickPromptToggle" type="checkbox" checked data-i18n-aria="quickPromptAutoDir">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="quick-row">
+        <span data-i18n="quickCleanCopy">Clean Copy (Ctrl+C)</span>
+        <span class="switch small">
+          <input id="quickCleanCopyToggle" type="checkbox" checked data-i18n-aria="quickCleanCopy">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="quick-row">
+        <span data-i18n="quickTypography">Arabic reading comfort</span>
+        <span class="switch small">
+          <input id="quickTypoToggle" type="checkbox" data-i18n-aria="quickTypography">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="card" id="customSitesSection">
+      <div class="section-header">
+        <h2 data-i18n="customSitesTitle">Custom Sites</h2>
+        <span class="count-badge" id="customCount">0</span>
+      </div>
+      <p class="empty-note" id="emptyCustomNote" data-i18n="emptyCustomNote">
+        No custom sites added. Open any AI tool or webpage and click "Enable on this site".
+      </p>
+      <ul class="custom-list hidden" id="customList"></ul>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footerBuiltins">Built-in: ChatGPT, Gemini, Claude, DeepSeek, Perplexity, Grok, Copilot, Poe, Qwen, Mistral, Kimi, AI Studio, NotebookLM, T3 Chat</span>
+    </footer>
+  </div>
+
+  <script src="../shared/ext-api.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../core/site-registry.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

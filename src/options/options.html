@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Arabic English LTR RTL fixer</title>
+  <link rel="stylesheet" href="../content/bidi.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="brand">
+        <span class="logo-badge" aria-hidden="true">ع⇄A</span>
+        <div>
+          <h1 data-i18n="optTitle">Settings — Arabic English LTR RTL fixer</h1>
+          <p class="subtitle" data-i18n="optSubtitle">Configure readability, prompt input behavior, overrides, shortcuts, and custom sites.</p>
+        </div>
+      </div>
+      <span id="saveToast" class="toast" role="status" aria-live="polite"></span>
+    </header>
+
+    <section class="panel">
+      <h2 data-i18n="optLangSection">Interface Language</h2>
+      <div class="field-row">
+        <label for="uiLangSelect" data-i18n="optLangLabel">Popup &amp; Settings language</label>
+        <select id="uiLangSelect">
+          <option value="auto" data-i18n="optLangAuto">Auto (Browser default)</option>
+          <option value="en" data-i18n="optLangEn">English</option>
+          <option value="ar" data-i18n="optLangAr">العربية (Arabic)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="optTypoSection">Arabic Typography Studio</h2>
+      <p class="desc" data-i18n="optTypoDesc">Applies CSP-safe system Arabic fonts, letter-spacing: 0, and comfortable line-height on RTL blocks without affecting code blocks or math.</p>
+
+      <label class="toggle-row">
+        <span data-i18n="optTypoEnable">Enable Arabic reading comfort</span>
+        <span class="switch">
+          <input id="typographyEnabled" type="checkbox">
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <div class="grid-3" id="typoControls">
+        <div class="field-col">
+          <label for="fontPresetSelect" data-i18n="optFontPreset">Arabic font preset</label>
+          <select id="fontPresetSelect">
+            <option value="site" data-i18n="optFontSite">Keep host site font</option>
+            <option value="modern-sans" data-i18n="optFontModern">Modern Sans (IBM Plex / Cairo / Segoe UI)</option>
+            <option value="naskh" data-i18n="optFontNaskh">Classic Naskh (Noto Naskh / Geeza / Amiri)</option>
+            <option value="system-ui" data-i18n="optFontSystem">System UI</option>
+          </select>
+        </div>
+
+        <div class="field-col">
+          <label for="lineHeightSelect" data-i18n="optLineHeight">Line height</label>
+          <select id="lineHeightSelect">
+            <option value="default" data-i18n="optLhDefault">Site default</option>
+            <option value="1.7" data-i18n="optLh17">1.70 (Balanced)</option>
+            <option value="1.75" data-i18n="optLh175">1.75 (Comfortable)</option>
+            <option value="1.85" data-i18n="optLh185">1.85 (Spacious / Diacritics)</option>
+          </select>
+        </div>
+
+        <div class="field-col">
+          <label for="fontScaleSelect" data-i18n="optFontScale">Arabic size boost</label>
+          <select id="fontScaleSelect">
+            <option value="1" data-i18n="optScale100">100% (Default)</option>
+            <option value="1.06" data-i18n="optScale106">106% (Subtle optical parity)</option>
+            <option value="1.12" data-i18n="optScale112">112% (Larger Arabic)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label" data-i18n="optPreviewTitle">Live Bilingual Preview</div>
+        <div class="preview-content" id="typoPreview">
+          <p dir="rtl" data-bidi-dir="rtl">بِسْمِ اللَّهِ — مكتبة <strong>React</strong> تُسهِّل بناء واجهات المستخدم عبر <code dir="ltr" data-bidi-isolated="ltr">useEffect</code> و <code dir="ltr" data-bidi-isolated="ltr">npm install --save-dev</code> مع الحفاظ على وضوح التشكيل والأكواد.</p>
+          <pre dir="ltr" data-bidi-isolated="ltr"><code>const greet = (name) =&gt; `Hello ${name}`;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="optBehaviorSection">Behavior &amp; Comfort</h2>
+      <label class="toggle-row">
+        <span data-i18n="optCleanCopy">Clean Copy-Paste (strip invisible bidi marks &amp; restore arrows on Ctrl+C)</span>
+        <span class="switch">
+          <input id="cleanCopyToggle" type="checkbox" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span data-i18n="optPromptAutoDir">Prompt-input box auto-direction while typing mixed Arabic/English</span>
+        <span class="switch">
+          <input id="promptAutoDirToggle" type="checkbox" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span data-i18n="optInputShortcut">Enable Ctrl+Shift+X inside prompt boxes to manually flip RTL/LTR</span>
+        <span class="switch">
+          <input id="inputShortcutToggle" type="checkbox" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="optShortcutsSection">Keyboard Shortcuts</h2>
+      <p class="desc" data-i18n="optShortcutsDesc">Global shortcuts are managed by your browser.</p>
+      <table class="shortcuts-table">
+        <tbody>
+          <tr>
+            <td data-i18n="optShortcutOpen">Open extension popup</td>
+            <td dir="ltr"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td>
+          </tr>
+          <tr>
+            <td data-i18n="optShortcutPause">Pause / resume on current site</td>
+            <td dir="ltr"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td>
+          </tr>
+          <tr>
+            <td data-i18n="optShortcutCycle">Cycle direction mode (Auto → RTL → LTR)</td>
+            <td dir="ltr"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></td>
+          </tr>
+          <tr>
+            <td data-i18n="optShortcutInput">Flip focused prompt box direction (in-page)</td>
+            <td dir="ltr"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="optSitesSection">Site Overrides &amp; Backup</h2>
+      <h3 class="subhead" data-i18n="optSiteModesTitle">Saved Per-Site Direction Modes</h3>
+      <p id="emptyModesNote" class="desc" data-i18n="optNoSiteModes">No per-site overrides saved yet (all sites use Auto).</p>
+      <ul id="siteModesList" class="item-list hidden"></ul>
+
+      <h3 class="subhead" data-i18n="customSitesTitle">Custom Sites</h3>
+      <p id="emptyCustomNote" class="desc" data-i18n="emptyCustomNote">No custom sites added.</p>
+      <ul id="customOriginsList" class="item-list hidden"></ul>
+
+      <div class="btn-row">
+        <button id="exportBtn" class="btn secondary" type="button" data-i18n="optExport">Export settings JSON</button>
+        <button id="importBtn" class="btn secondary" type="button" data-i18n="optImport">Import settings JSON</button>
+        <input id="importFileInput" type="file" accept="application/json" class="hidden">
+        <button id="resetBtn" class="btn danger" type="button" data-i18n="optReset">Reset defaults</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shared/ext-api.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
